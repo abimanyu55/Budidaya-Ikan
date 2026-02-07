@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BIDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Table_Kelompok2">
+          <Key>
+            <PropertyRef Name="KelompokID" />
+          </Key>
+          <Property Name="KelompokID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="BibitEkor" Type="varchar" MaxLength="250" />
+          <Property Name="BibitKG" Type="varchar" MaxLength="250" />
+          <Property Name="SiklusBulan" Type="varchar" MaxLength="250" />
+          <Property Name="SiklusAwal" Type="varchar" MaxLength="250" />
+          <Property Name="SiklusAkhir" Type="varchar" MaxLength="250" />
+          <Property Name="PresenMati" Type="varchar" MaxLength="250" />
+          <Property Name="PresenProduktif" Type="varchar" MaxLength="250" />
+          <Property Name="KelompokK" Type="varchar" MaxLength="250" />
+          <Property Name="KategorikanK" Type="varchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Table_Laporan3">
+          <Key>
+            <PropertyRef Name="LaporanID" />
+          </Key>
+          <Property Name="LaporanID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Tanggal" Type="varchar" MaxLength="250" />
+          <Property Name="Pelanggan" Type="varchar" MaxLength="250" />
+          <Property Name="Kuantitas" Type="varchar" MaxLength="250" />
+          <Property Name="Rekening" Type="varchar" MaxLength="250" />
+          <Property Name="KelompokL" Type="varchar" MaxLength="250" />
+          <Property Name="KategoriIkanL" Type="varchar" MaxLength="250" />
+          <Property Name="BeratIkanL" Type="varchar" MaxLength="250" />
+          <Property Name="HargaKGL" Type="varchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Table_Setup3">
+          <Key>
+            <PropertyRef Name="SetupID" />
+          </Key>
+          <Property Name="SetupID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KategoriIkan" Type="varchar" MaxLength="250" />
+          <Property Name="BeratIkan" Type="varchar" MaxLength="250" />
+          <Property Name="HargaKG" Type="varchar" MaxLength="250" />
+          <Property Name="Kelompok" Type="varchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Table_Transaksi3">
+          <Key>
+            <PropertyRef Name="TransaksiID" />
+          </Key>
+          <Property Name="TransaksiID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Barang" Type="varchar" MaxLength="250" />
+          <Property Name="HargaTR" Type="varchar" MaxLength="250" />
+          <Property Name="Stok" Type="varchar" MaxLength="250" />
+          <Property Name="Manufaktur" Type="varchar" MaxLength="250" />
+          <Property Name="KaegoriIkanT" Type="varchar" MaxLength="250" />
+        </EntityType>
+        <EntityContainer Name="BIDBModelStoreContainer">
+          <EntitySet Name="Table_Kelompok2" EntityType="Self.Table_Kelompok2" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Table_Laporan3" EntityType="Self.Table_Laporan3" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Table_Setup3" EntityType="Self.Table_Setup3" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Table_Transaksi3" EntityType="Self.Table_Transaksi3" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BIDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="BIDBEntities" annotation:LazyLoadingEnabled="true" >
+          <EntitySet Name="Table_Setup3" EntityType="BIDBModel.Table_Setup3" />
+          <EntitySet Name="Table_Transaksi3" EntityType="BIDBModel.Table_Transaksi3" />
+          <EntitySet Name="Table_Kelompok2" EntityType="BIDBModel.Table_Kelompok2" />
+          <EntitySet Name="Table_Laporan3" EntityType="BIDBModel.Table_Laporan3" />
+          </EntityContainer>
+        <EntityType Name="Table_Setup3">
+          <Key>
+            <PropertyRef Name="SetupID" />
+          </Key>
+          <Property Name="SetupID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KategoriIkan" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="BeratIkan" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="HargaKG" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Kelompok" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Table_Transaksi3">
+          <Key>
+            <PropertyRef Name="TransaksiID" />
+          </Key>
+          <Property Name="TransaksiID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Barang" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="HargaTR" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Stok" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Manufaktur" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="KaegoriIkanT" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Table_Kelompok2">
+          <Key>
+            <PropertyRef Name="KelompokID" />
+          </Key>
+          <Property Name="KelompokID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BibitEkor" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="BibitKG" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SiklusBulan" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SiklusAwal" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="SiklusAkhir" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PresenMati" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="PresenProduktif" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="KelompokK" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="KategorikanK" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Table_Laporan3">
+          <Key>
+            <PropertyRef Name="LaporanID" />
+          </Key>
+          <Property Name="LaporanID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Tanggal" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Pelanggan" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Kuantitas" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="Rekening" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="KelompokL" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="KategoriIkanL" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="BeratIkanL" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+          <Property Name="HargaKGL" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BIDBModelStoreContainer" CdmEntityContainer="BIDBEntities" >
+          <EntitySetMapping Name="Table_Setup3">
+            <EntityTypeMapping TypeName="BIDBModel.Table_Setup3">
+              <MappingFragment StoreEntitySet="Table_Setup3">
+                <ScalarProperty Name="Kelompok" ColumnName="Kelompok" />
+                <ScalarProperty Name="HargaKG" ColumnName="HargaKG" />
+                <ScalarProperty Name="BeratIkan" ColumnName="BeratIkan" />
+                <ScalarProperty Name="KategoriIkan" ColumnName="KategoriIkan" />
+                <ScalarProperty Name="SetupID" ColumnName="SetupID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Table_Transaksi3">
+            <EntityTypeMapping TypeName="BIDBModel.Table_Transaksi3">
+              <MappingFragment StoreEntitySet="Table_Transaksi3">
+                <ScalarProperty Name="KaegoriIkanT" ColumnName="KaegoriIkanT" />
+                <ScalarProperty Name="Manufaktur" ColumnName="Manufaktur" />
+                <ScalarProperty Name="Stok" ColumnName="Stok" />
+                <ScalarProperty Name="HargaTR" ColumnName="HargaTR" />
+                <ScalarProperty Name="Barang" ColumnName="Barang" />
+                <ScalarProperty Name="TransaksiID" ColumnName="TransaksiID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Table_Kelompok2">
+            <EntityTypeMapping TypeName="BIDBModel.Table_Kelompok2">
+              <MappingFragment StoreEntitySet="Table_Kelompok2">
+                <ScalarProperty Name="KategorikanK" ColumnName="KategorikanK" />
+                <ScalarProperty Name="KelompokK" ColumnName="KelompokK" />
+                <ScalarProperty Name="PresenProduktif" ColumnName="PresenProduktif" />
+                <ScalarProperty Name="PresenMati" ColumnName="PresenMati" />
+                <ScalarProperty Name="SiklusAkhir" ColumnName="SiklusAkhir" />
+                <ScalarProperty Name="SiklusAwal" ColumnName="SiklusAwal" />
+                <ScalarProperty Name="SiklusBulan" ColumnName="SiklusBulan" />
+                <ScalarProperty Name="BibitKG" ColumnName="BibitKG" />
+                <ScalarProperty Name="BibitEkor" ColumnName="BibitEkor" />
+                <ScalarProperty Name="KelompokID" ColumnName="KelompokID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Table_Laporan3">
+            <EntityTypeMapping TypeName="BIDBModel.Table_Laporan3">
+              <MappingFragment StoreEntitySet="Table_Laporan3">
+                <ScalarProperty Name="HargaKGL" ColumnName="HargaKGL" />
+                <ScalarProperty Name="BeratIkanL" ColumnName="BeratIkanL" />
+                <ScalarProperty Name="KategoriIkanL" ColumnName="KategoriIkanL" />
+                <ScalarProperty Name="KelompokL" ColumnName="KelompokL" />
+                <ScalarProperty Name="Rekening" ColumnName="Rekening" />
+                <ScalarProperty Name="Kuantitas" ColumnName="Kuantitas" />
+                <ScalarProperty Name="Pelanggan" ColumnName="Pelanggan" />
+                <ScalarProperty Name="Tanggal" ColumnName="Tanggal" />
+                <ScalarProperty Name="LaporanID" ColumnName="LaporanID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
